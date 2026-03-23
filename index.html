@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Uncle Dave's Barbershop - Your trusted neighborhood barbershop in Singapore offering quality haircuts and grooming services.">
+    <meta property="og:title" content="Uncle Dave's Barbershop">
+    <meta property="og:description" content="Your trusted neighborhood barbershop in Singapore offering quality haircuts and grooming services.">
+    <title>Uncle Dave's Barbershop</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💈</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #2d2d2d;
+            background-color: #fafafa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        h1, h2, h3 {
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #1a1a1a;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #2c5f7c 0%, #1a3a4d 100%);
+            color: white;
+            text-align: center;
+            padding: 100px 20px 80px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '💈';
+            font-size: 80px;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .hero .tagline {
+            font-size: 20px;
+            margin-bottom: 35px;
+            opacity: 0.95;
+            font-weight: 400;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #25D366;
+            color: white;
+            padding: 16px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .cta-button i {
+            margin-right: 10px;
+        }
+
+        .about {
+            background-color: white;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #4a4a4a;
+        }
+
+        .hours {
+            background-color: #f5f5f5;
+        }
+
+        .hours-grid {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 18px 30px;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .hours-row:last-child {
+            border-bottom: none;
+        }
+
+        .hours-day {
+            font-weight: 600;
+            color: #2c5f7c;
+            text-transform: capitalize;
+        }
+
+        .hours-time {
+            color: #4a4a4a;
+        }
+
+        .location {
+            background-color: white;
+        }
+
+        .location-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .address {
+            text-align: center;
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: #4a4a4a;
+        }
+
+        .address i {
+            color: #2c5f7c;
+            margin-right: 10px;
+        }
+
+        .map-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .map-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .contact {
+            background-color: #f5f5f5;
+            text-align: center;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 20px;
+            color: #4a4a4a;
+        }
+
+        .contact-item i {
+            color: #2c5f7c;
+            font-size: 24px;
+            width: 30px;
+        }
+
+        .contact-item a {
+            color: #2c5f7c;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        .whatsapp-cta {
+            margin-top: 30px;
+        }
+
+        footer {
+            background-color: #1a3a4d;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+            opacity: 0.9;
+        }
+
+        footer a {
+            color: #25D366;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero .tagline {
+                font-size: 18px;
+            }
+
+            h2 {
+                font-size: 28px;
+            }
+
+            .hours-row {
+                padding: 15px 20px;
+            }
+
+            section {
+                padding: 50px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 80px 20px 60px;
+            }
+
+            .hero::before {
+                font-size: 60px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .cta-button {
+                padding: 14px 30px;
+                font-size: 16px;
+            }
+
+            .contact-item {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="container">
+            <h1>Uncle Dave's Barbershop</h1>
+            <p class="tagline">Your Trusted Neighborhood Barbershop</p>
+            <a href="https://wa.me/6591234567" class="cta-button" target="_blank">
+                <i class="fab fa-whatsapp"></i>Book Appointment on WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <section class="about">
+        <div class="container">
+            <h2>About Us</h2>
+            <div class="about-content">
+                <p>Welcome to Uncle Dave's Barbershop, where traditional barbering meets modern style. We take pride in providing quality haircuts and grooming services in a friendly, comfortable environment. Whether you're looking for a classic cut or a contemporary style, our experienced barbers are here to help you look and feel your best.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="hours">
+        <div class="container">
+            <h2>Opening Hours</h2>
+            <div class="hours-grid">
+                <div class="hours-row">
+                    <span class="hours-day">Monday</span>
+                    <span class="hours-time">08:00 - 21:00</span>
+                </div>
+                <div class="hours-row">
+                    <span class="hours-day">Tuesday</span>
+                    <span class="hours-time">08:00 - 21:00</span>
+                </div>
+                <div class="hours-row">
+                    <span class="hours-day">Wednesday</span>
+                    <span class="hours-time">08:00 - 21:00</span>
+                </div>
+                <div class="hours-row">
+                    <span class="hours-day">Thursday</span>
+                    <span class="hours-time">08:00 - 21:00</span>
+                </div>
+                <div class="hours-row">
+                    <span class="hours-day">Friday</span>
+                    <span class="hours-time">08:00 - 21:00</span>
+                </div>
+                <div class="hours-row">
+                    <span class="hours-day">Saturday</span>
+                    <span class="hours-time">08:00 - 21:00</span>
+                </div>
+                <div class="hours-row">
+                    <span class="hours-day">Sunday</span>
+                    <span class="hours-time">08:00 - 21:00</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="location">
+        <div class="container">
+            <h2>Find Us</h2>
+            <div class="location-content">
+                <div class="address">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>213 Orchard St, Singapore</span>
+                </div>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=213+Orchard+St+Singapore&zoom=16" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <div class="contact-methods">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <a href="tel:+6591234567">+65 9123 4567</a>
+                </div>
+                <div class="whatsapp-cta">
+                    <a href="https://wa.me/6591234567" class="cta-button" target="_blank">
+                        <i class="fab fa-whatsapp"></i>Message Us on WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Uncle Dave's Barbershop. All rights reserved.</p>
+            <p>Proudly listed on <a href="#">ShopFront SG</a></p>
+        </div>
+    </footer>
+</body>
+</html>
